@@ -1,22 +1,26 @@
 import React, { useState, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
 import MovieList from "./components/MovieList";
 import Filter from "./components/Filter";
 import AddMovie from "./components/AddMovie";
+import MovieDescription from "./components/MovieDescription";
 
 const initialMovies = [
   {
     id: 1,
     title: "Inception",
-    description: "A mind-bending thriller",
-    posterURL: "/images/download.jpeg",
+    description: "A mind-bending thriller where dreams are real.",
+    posterURL: "/images/inception.jpg",
     rating: 5,
+    trailer: "https://www.youtube.com/embed/YoHD9XEInc0",
   },
   {
     id: 2,
     title: "Interstellar",
-    description: "Space exploration and love",
-    posterURL: "/images/download1.jpeg",
+    description: "A journey beyond the stars in search of a new home.",
+    posterURL: "/images/interstellar.jpg",
     rating: 4,
+    trailer: "https://www.youtube.com/embed/zSWdZVtXT7E",
   },
 ];
 
@@ -53,15 +57,27 @@ function App() {
     <div className="min-h-screen bg-base-100 text-base-content p-6">
       <h1 className="text-4xl font-extrabold mb-8 text-center">My Movie App</h1>
 
-      <div className="mb-6">
-        <Filter onFilter={handleFilterChange} />
-      </div>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <div className="mb-6">
+                <Filter onFilter={handleFilterChange} />
+              </div>
+              <div className="mb-6">
+                <AddMovie onAdd={handleAddMovie} />
+              </div>
+              <MovieList movies={filteredMovies} />
+            </>
+          }
+        />
 
-      <div className="mb-6">
-        <AddMovie onAdd={handleAddMovie} />
-      </div>
-
-      <MovieList movies={filteredMovies} />
+        <Route
+          path="/movies/:id"
+          element={<MovieDescription movies={movies} />}
+        />
+      </Routes>
     </div>
   );
 }
